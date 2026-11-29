@@ -16,7 +16,7 @@ public class Main {
                 103, "Shadow Rune", RuneElement.VOID, 76.89);
 
         System.out.println("Galactic Archive of Forbidden Spells");
-        System.out.println("Phase 2: High-Precision Energy");
+        System.out.println("Phase 3: Shared Core References");
 
         System.out.println("Slot 0: " + runes[0]);
         System.out.println("Slot 1: " + runes[1]);
@@ -30,5 +30,20 @@ public class Main {
         System.out.println("\nEnergy Conversion Test");
         System.out.println("Original Energy: " + runes[0].energyLevel);
         System.out.println("Truncated Energy: " + trucatedEnergy);
+
+        RuneCore sharedCore = new RuneCore("Aether Well");
+
+        runes[0].core = sharedCore;
+        runes[1].core = sharedCore;
+
+        System.out.println("\nShared Core Test");
+        System.out.println("Rune 1 Core: " + runes[0].core.powerSource);
+        System.out.println("Rune 2 Core: " + runes[1].core.powerSource);
+        
+        runes[0].core.powerSource = "Void Rift";
+
+        System.out.println("\nAfter Changing Rune 1 Core:");
+        System.out.println("Rune 1 Core: " + runes[0].core.powerSource);
+        System.out.println("Rune 2 Core: " + runes[1].core.powerSource);
     }
 }
