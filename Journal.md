@@ -11,3 +11,8 @@ A double stores decimal values, while an int stores whole numbers. When casting 
 ## Phase 3
 
 Both runes reflect the same change because they reference the same RuneCore object in memory. Changing the power source through one rune updates the shared object. A primitive variable stores a value directly, while a reference variable refers to an object in memory.
+
+## Phase 4
+
+I used a for loop with runes.length to access every valid array index. I checked whether each slot was null before accessing its fields to prevent a NullPointerException. I also checked whether each rune had an assigned core. This code demonstrates array traversal, index boundaries, and null safety. An array's capacity cannot be changed after it is created because Java arrays have a fixed size.
+

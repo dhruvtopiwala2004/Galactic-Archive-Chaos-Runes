@@ -16,7 +16,9 @@ public class Main {
                 103, "Shadow Rune", RuneElement.VOID, 76.89);
 
         System.out.println("Galactic Archive of Forbidden Spells");
-        System.out.println("Phase 3: Shared Core References");
+
+        // Phase 1: Roster setup
+        System.out.println("\nRoster Setup Test");
 
         System.out.println("Slot 0: " + runes[0]);
         System.out.println("Slot 1: " + runes[1]);
@@ -31,6 +33,7 @@ public class Main {
         System.out.println("Original Energy: " + runes[0].energyLevel);
         System.out.println("Truncated Energy: " + trucatedEnergy);
 
+        // Phase 3: Shared core references
         RuneCore sharedCore = new RuneCore("Aether Well");
 
         runes[0].core = sharedCore;
@@ -39,11 +42,39 @@ public class Main {
         System.out.println("\nShared Core Test");
         System.out.println("Rune 1 Core: " + runes[0].core.powerSource);
         System.out.println("Rune 2 Core: " + runes[1].core.powerSource);
-        
+
         runes[0].core.powerSource = "Void Rift";
 
         System.out.println("\nAfter Changing Rune 1 Core:");
         System.out.println("Rune 1 Core: " + runes[0].core.powerSource);
         System.out.println("Rune 2 Core: " + runes[1].core.powerSource);
+
+        // Phase 4: Array traversal and null safety
+        System.out.println("\nFinal Archive Roster");
+
+        for (int i = 0; i < runes.length; i++) {
+
+            System.out.println("\nSlot [" + i + "]");
+
+            if (runes[i] != null) {
+
+                System.out.println("ID: " + runes[i].id);
+                System.out.println("Name: " + runes[i].name);
+                System.out.println("Element: " + runes[i].element);
+                System.out.println("Truncated Energy: "
+                        + (int) runes[i].energyLevel);
+
+                if (runes[i].core != null) {
+                    System.out.println("Core Power Source: "
+                            + runes[i].core.powerSource);
+                } else {
+                    System.out.println("Core Power Source: Not assigned");
+                }
+
+            } else {
+                System.out.println("Slot [" + i
+                        + "] is empty / phased out");
+            }
+        }
     }
 }
